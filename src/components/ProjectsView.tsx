@@ -79,7 +79,7 @@ export function ProjectsView({ projectProgress, onSaveProject }: ProjectsViewPro
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="anim-stagger grid grid-cols-1 lg:grid-cols-2 gap-6">
         {PROJECTS.map((project) => {
           const track = getTrackById(project.trackId);
           const record = projectProgress[project.id];
@@ -91,7 +91,7 @@ export function ProjectsView({ projectProgress, onSaveProject }: ProjectsViewPro
           return (
             <article
               key={project.id}
-              className="anim-fade-up card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 flex flex-col justify-between gap-5"
+              className="card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-4">
@@ -118,6 +118,13 @@ export function ProjectsView({ projectProgress, onSaveProject }: ProjectsViewPro
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {project.summary}
                 </p>
+
+                <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#0b1117] overflow-hidden">
+                  <div
+                    className="progress-shine h-full rounded-full bg-emerald-600 transition-[width] duration-500 ease-out"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
 
                 {/* Status segmented selector */}
                 <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0b1117]">
@@ -151,9 +158,9 @@ export function ProjectsView({ projectProgress, onSaveProject }: ProjectsViewPro
                           className="w-full text-left flex items-start gap-3 py-1.5 group"
                         >
                           <span
-                            className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center border shrink-0 transition-colors ${
+                            className={`mt-0.5 w-4 h-4 rounded flex items-center justify-center border shrink-0 transition-all duration-200 ${
                               checked
-                                ? 'bg-emerald-600 border-emerald-600 text-white'
+                                ? 'anim-celebrate bg-emerald-600 border-emerald-600 text-white'
                                 : 'border-slate-300 dark:border-[#324656] group-hover:border-emerald-600'
                             }`}
                           >

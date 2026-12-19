@@ -147,16 +147,16 @@ export function AuthScreen({ theme, onToggleTheme, onAuthDisplayName }: AuthScre
         {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
       </button>
 
-      <main className="anim-scale-in w-full max-w-md bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 shadow-lg">
+      <main className="anim-pop-in w-full max-w-md bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col items-center text-center gap-3 mb-6">
-          <div className="anim-float">
+          <div className="anim-float rounded-full anim-glow-ring">
             <DevEmblem size="lg" />
           </div>
           <div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Let&apos;s Learn
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p key={mode} className="anim-fade-in text-sm text-slate-500 dark:text-slate-400 mt-1">
               {mode === 'login' ? 'Sign in to your account' : 'Create your account'}
             </p>
           </div>
@@ -199,7 +199,7 @@ export function AuthScreen({ theme, onToggleTheme, onAuthDisplayName }: AuthScre
           type="button"
           onClick={handleGoogle}
           disabled={googleBusy || submitting}
-          className="w-full py-2.5 px-4 rounded-lg border border-slate-300 dark:border-[#2a3b4a] bg-white dark:bg-[#0f1720] hover:bg-slate-50 dark:hover:bg-[#18232f] text-sm font-medium text-slate-800 dark:text-slate-100 flex items-center justify-center gap-3 transition-colors disabled:opacity-60"
+          className="btn-press w-full py-2.5 px-4 rounded-lg border border-slate-300 dark:border-[#2a3b4a] bg-white dark:bg-[#0f1720] hover:bg-slate-50 dark:hover:bg-[#18232f] text-sm font-medium text-slate-800 dark:text-slate-100 flex items-center justify-center gap-3 disabled:opacity-60"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -233,7 +233,11 @@ export function AuthScreen({ theme, onToggleTheme, onAuthDisplayName }: AuthScre
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          key={mode}
+          onSubmit={handleSubmit}
+          className={`space-y-4 ${mode === 'signup' ? 'anim-slide-right' : 'anim-slide-left'}`}
+        >
           {mode === 'signup' && (
             <div>
               <label
@@ -319,8 +323,9 @@ export function AuthScreen({ theme, onToggleTheme, onAuthDisplayName }: AuthScre
 
           {errorMsg && (
             <div
+              key={errorMsg}
               role="alert"
-              className="text-xs leading-relaxed text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-lg px-3.5 py-2.5"
+              className="anim-shake text-xs leading-relaxed text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-lg px-3.5 py-2.5"
             >
               {errorMsg}
             </div>
@@ -338,7 +343,7 @@ export function AuthScreen({ theme, onToggleTheme, onAuthDisplayName }: AuthScre
           <button
             type="submit"
             disabled={submitting || googleBusy}
-            className="w-full py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors disabled:opacity-60"
+            className="btn-press w-full py-2.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold disabled:opacity-60 shadow-sm hover:shadow-md"
           >
             {submitting
               ? mode === 'login'

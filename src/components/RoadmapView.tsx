@@ -105,10 +105,10 @@ export function RoadmapView({
             <button
               type="button"
               onClick={() => onOpenLesson(nextLesson)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="btn-press group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold whitespace-nowrap shrink-0 shadow-sm hover:shadow-md"
             >
               <span>{completedCount === 0 ? 'Start studying' : 'Continue lesson'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
@@ -131,7 +131,7 @@ export function RoadmapView({
               aria-label="Daily study goal progress"
             >
               <div
-                className="h-full rounded-full bg-emerald-600 transition-[width] duration-300"
+                className="progress-shine h-full rounded-full bg-emerald-600 transition-[width] duration-500 ease-out"
                 style={{ width: `${dailyGoalPct}%` }}
               />
             </div>
@@ -163,7 +163,7 @@ export function RoadmapView({
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white px-1">
             Web Development Tracks
           </h2>
-          <div className="space-y-2">
+          <div className="anim-stagger space-y-2">
             {TRACKS.map((track) => {
               const items = getLessonsForTrack(track.id);
               const done = items.filter((l) => lessonProgress[l.id]?.status === 'completed').length;
@@ -196,7 +196,7 @@ export function RoadmapView({
                   </div>
                   <div className="mt-3 w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#0b1117] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-emerald-600 transition-[width] duration-300"
+                      className="progress-shine h-full rounded-full bg-emerald-600 transition-[width] duration-500 ease-out"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -268,7 +268,10 @@ export function RoadmapView({
               </button>
             </div>
           ) : (
-            <ol className="anim-fade-up anim-delay-2 divide-y divide-slate-200 dark:divide-[#22303c] bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl overflow-hidden">
+            <ol
+              key={`${activeTrack.id}-${filter}`}
+              className="anim-stagger anim-slide-right divide-y divide-slate-200 dark:divide-[#22303c] bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl overflow-hidden"
+            >
               {visibleLessons.map((lesson) => {
                 const record = lessonProgress[lesson.id];
                 const status: LessonStatus = record?.status ?? 'not_started';
@@ -277,14 +280,16 @@ export function RoadmapView({
                 return (
                   <li
                     key={lesson.id}
-                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-[#17222c] transition-colors"
+                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-emerald-50/40 dark:hover:bg-[#17222c] transition-colors"
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
                       <button
                         type="button"
                         onClick={() => onQuickToggleStatus(lesson, isDone ? 'not_started' : 'completed')}
                         aria-label={isDone ? `Mark ${lesson.title} as not started` : `Mark ${lesson.title} as completed`}
-                        className="mt-0.5 shrink-0 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                        className={`mt-0.5 shrink-0 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-transform duration-200 hover:scale-110 active:scale-90 ${
+                          isDone ? 'anim-celebrate' : ''
+                        }`}
                       >
                         {isDone ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />

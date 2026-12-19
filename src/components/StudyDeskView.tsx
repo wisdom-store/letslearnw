@@ -291,7 +291,7 @@ export function StudyDeskView({
               <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Key takeaways
               </h2>
-              <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <ul className="anim-stagger space-y-2.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                 {lesson.keyPoints.map((point, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums shrink-0">
@@ -407,19 +407,20 @@ export function StudyDeskView({
                   type="button"
                   disabled={selectedOption === null}
                   onClick={handleCheckQuiz}
-                  className="px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 dark:bg-emerald-600 text-white hover:bg-slate-800 dark:hover:bg-emerald-700 transition-colors disabled:opacity-50"
+                  className="btn-press px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 dark:bg-emerald-600 text-white hover:bg-slate-800 dark:hover:bg-emerald-700 disabled:opacity-50"
                 >
                   Check answer
                 </button>
                 {quizSubmitted && (
                   <p
+                    key={isQuizCorrect ? 'quiz-ok' : 'quiz-err'}
                     className={`text-xs leading-relaxed ${
                       isQuizCorrect
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-red-700 dark:text-red-300'
+                        ? 'anim-pop-in text-emerald-700 dark:text-emerald-400'
+                        : 'anim-shake text-red-700 dark:text-red-300'
                     }`}
                   >
-                    <strong>{isQuizCorrect ? 'Correct. ' : 'Not quite. '}</strong>
+                    <strong>{isQuizCorrect ? 'Correct! ' : 'Not quite. '}</strong>
                     {lesson.quiz.explanation}
                   </p>
                 )}
@@ -521,13 +522,46 @@ export function StudyDeskView({
               ))}
             </div>
 
-            <div className="text-center py-3">
-              <p className="font-mono text-4xl font-semibold tracking-tight tabular-nums text-slate-900 dark:text-white">
-                {formatClock(displaySeconds)}
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-                Elapsed: {Math.floor(elapsedSeconds / 60)}m {elapsedSeconds % 60}s
-              </p>
+            <div className="flex flex-col items-center justify-center py-2">
+              <div className="relative w-36 h-36 flex items-center justify-center">
+                <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    className="text-slate-100 dark:text-[#1e2a35]"
+                  />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeDasharray={326.73}
+                    strokeDashoffset={
+                      activePreset.seconds > 0
+                        ? 326.73 * (1 - Math.min(1, elapsedSeconds / activePreset.seconds))
+                        : 326.73 * (1 - ((elapsedSeconds % 60) / 60))
+                    }
+                    className={`text-emerald-600 dark:text-emerald-500 transition-[stroke-dashoffset] duration-700 ease-linear ${
+                      running ? 'drop-shadow-[0_0_6px_rgba(16,185,129,0.55)]' : ''
+                    }`}
+                  />
+                </svg>
+                <div className="text-center">
+                  <p className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-slate-900 dark:text-white">
+                    {formatClock(displaySeconds)}
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                    {Math.floor(elapsedSeconds / 60)}m {elapsedSeconds % 60}s
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -619,6 +653,13 @@ export function StudyDeskView({
                 <span>
                   {transcribingNote ? 'Transcribing...' : dictating ? 'Stop' : 'Dictate'}
                 </span>
+                {dictating && (
+                  <span className="inline-flex items-end gap-0.5 h-3 ml-0.5" aria-hidden="true">
+                    <span className="w-0.5 h-full bg-red-500 rounded-full anim-eq-bar" />
+                    <span className="w-0.5 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.15s' }} />
+                    <span className="w-0.5 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.3s' }} />
+                  </span>
+                )}
               </button>
               <button
                 type="button"

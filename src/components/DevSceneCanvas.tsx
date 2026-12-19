@@ -299,45 +299,57 @@ export function DevSceneCanvas({
       rig.dotNode.position.z = currentExplode * 0.4;
       rig.outerRing.scale.setScalar(1 + currentExplode * 0.35);
       rig.innerRing.scale.setScalar(1 + currentExplode * 0.25);
+      rig.haloRing.scale.setScalar(1 + currentExplode * 0.42 + Math.sin(elapsed * 1.1) * 0.03);
 
-      // Gentle float & gimbal rotations
-      rig.coreGroup.position.y = 2.25 + Math.sin(elapsed * 0.95) * 0.12;
-      rig.coreGroup.rotation.y = Math.sin(elapsed * 0.35) * 0.28 + (nextInteractive ? 0 : pointerX * 0.22);
-      rig.coreGroup.rotation.x = nextInteractive ? 0 : pointerY * 0.08;
+      // Lively emerald emissive breathing pulse
+      const pulse = 0.5 + 0.5 * Math.sin(elapsed * 1.85);
+      rig.emeraldMetalMat.emissiveIntensity = (appliedDark ? 0.32 : 0.12) + pulse * (appliedDark ? 0.35 : 0.18);
+      rig.accentMat.emissiveIntensity = (appliedDark ? 0.38 : 0.12) + pulse * (appliedDark ? 0.45 : 0.22);
 
-      rig.outerRing.rotation.z = elapsed * 0.22;
-      rig.outerRing.rotation.y = elapsed * 0.16;
-      rig.innerRing.rotation.z = -elapsed * 0.34;
-      rig.innerRing.rotation.x = -0.72 + Math.sin(elapsed * 0.45) * 0.18;
+      // Figure-8 gentle float & responsive gimbal rotations
+      rig.coreGroup.position.y = 2.25 + Math.sin(elapsed * 1.25) * 0.18;
+      rig.coreGroup.position.x = Math.sin(elapsed * 0.62) * 0.12;
+      rig.coreGroup.rotation.y =
+        Math.sin(elapsed * 0.48) * 0.38 + (nextInteractive ? 0 : pointerX * 0.3);
+      rig.coreGroup.rotation.x = Math.cos(elapsed * 0.55) * 0.05 + (nextInteractive ? 0 : pointerY * 0.11);
 
-      // Orbiting track satellites
+      rig.outerRing.rotation.z = elapsed * 0.34;
+      rig.outerRing.rotation.y = elapsed * 0.24;
+      rig.innerRing.rotation.z = -elapsed * 0.48;
+      rig.innerRing.rotation.x = -0.72 + Math.sin(elapsed * 0.65) * 0.24;
+      rig.haloRing.rotation.y = -elapsed * 0.22;
+      rig.haloRing.rotation.x = 1.18 + Math.cos(elapsed * 0.45) * 0.22;
+
+      // Orbiting track satellites with counter-rotating halos
       for (const sat of rig.satellites) {
-        const a = elapsed * sat.speed + sat.phase;
-        const r = sat.radius + currentExplode * 0.65;
+        const a = elapsed * (sat.speed * 1.35) + sat.phase;
+        const r = sat.radius + currentExplode * 0.65 + Math.sin(elapsed * 1.1 + sat.phase) * 0.08;
         sat.group.position.set(
           Math.cos(a) * r,
-          Math.sin(a * 1.4) * sat.yAmp,
+          Math.sin(a * 1.6) * (sat.yAmp * 1.35),
           Math.sin(a) * r * Math.cos(sat.tiltX),
         );
-        sat.group.rotation.y = elapsed * 0.9 + sat.phase;
-        sat.group.rotation.x = elapsed * 0.4;
+        sat.group.rotation.y = elapsed * 1.3 + sat.phase;
+        sat.group.rotation.x = elapsed * 0.65;
       }
 
-      // Instanced micro-nodes drift (zero GC)
+      // Instanced micro-nodes radial wave ripple (zero GC)
       for (let i = 0; i < rig.nodeData.length; i += 1) {
         const item = rig.nodeData[i];
+        const radialDist = Math.hypot(item.basePos.x, item.basePos.z);
+        const wave = Math.sin(elapsed * 1.8 - radialDist * 0.75 + item.phase * 0.25) * 0.34;
         _pos.set(
           item.basePos.x,
-          item.basePos.y + Math.sin(elapsed * item.speed * 2 + item.phase) * 0.28,
+          item.basePos.y + Math.sin(elapsed * item.speed * 2.4 + item.phase) * 0.25 + wave,
           item.basePos.z,
         );
         _euler.set(
-          elapsed * item.rotSpeed.x + item.phase,
-          elapsed * item.rotSpeed.y,
-          elapsed * item.rotSpeed.z,
+          elapsed * item.rotSpeed.x * 1.5 + item.phase,
+          elapsed * item.rotSpeed.y * 1.5,
+          elapsed * item.rotSpeed.z * 1.5,
         );
         _quat.setFromEuler(_euler);
-        _scale.setScalar(item.scale);
+        _scale.setScalar(item.scale * (0.9 + 0.18 * (0.5 + 0.5 * Math.sin(elapsed * 2 + item.phase))));
         _mat4.compose(_pos, _quat, _scale);
         rig.instancedNodes.setMatrixAt(i, _mat4);
       }
@@ -406,7 +418,7 @@ export function DevSceneCanvas({
       ref={mountRef}
       aria-hidden={!interactive}
       className={`fixed inset-0 z-0 transition-opacity duration-500 ${
-        interactive ? 'opacity-100 pointer-events-auto' : 'opacity-55 dark:opacity-70 pointer-events-none'
+        interactive ? 'opacity-100 pointer-events-auto' : 'opacity-70 dark:opacity-80 pointer-events-none'
       }`}
     />
   );

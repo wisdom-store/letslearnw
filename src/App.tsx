@@ -320,7 +320,7 @@ function LetsLearnApp() {
           <button
             type="button"
             onClick={() => setView('roadmap')}
-            className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            className="btn-press font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
           >
             Let&apos;s Learn
           </button>
@@ -340,7 +340,7 @@ function LetsLearnApp() {
                 key={item.id}
                 type="button"
                 onClick={() => setView(item.id)}
-                className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-all duration-200 hover:-translate-y-0.5 ${
                   view === item.id
                     ? 'border-emerald-600 text-slate-900 dark:text-white'
                     : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -356,7 +356,7 @@ function LetsLearnApp() {
             <button
               type="button"
               onClick={() => setShowAccount(true)}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 max-w-[140px] truncate"
+              className="btn-press px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 whitespace-nowrap shrink-0 max-w-[140px] truncate"
             >
               {displayName.split(' ')[0]}
             </button>
@@ -392,7 +392,7 @@ function LetsLearnApp() {
             </button>
           </div>
         ) : (
-          <div key={view} className="anim-fade-in">
+          <div key={view} className="anim-fade-up">
             {view === 'roadmap' && (
               <RoadmapView
                 displayName={displayName}

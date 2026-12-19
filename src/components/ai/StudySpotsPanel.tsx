@@ -140,7 +140,10 @@ export function StudySpotsPanel() {
         </div>
 
         {error && (
-          <div className="px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300">
+          <div
+            key={error}
+            className="anim-shake px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300"
+          >
             {error}
           </div>
         )}
@@ -149,7 +152,7 @@ export function StudySpotsPanel() {
       {(answer || places.length > 0) && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {answer && (
-            <div className={`${places.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'} bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 space-y-3`}>
+            <div className={`anim-slide-left ${places.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'} bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 space-y-3`}>
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Recommendations
               </h3>
@@ -158,11 +161,11 @@ export function StudySpotsPanel() {
           )}
 
           {places.length > 0 && (
-            <div className="lg:col-span-5 bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 space-y-3">
+            <div className="anim-slide-right lg:col-span-5 bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 space-y-3">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Places on Google Maps
               </h3>
-              <ul className="divide-y divide-slate-100 dark:divide-[#1e2a35]">
+              <ul className="anim-stagger divide-y divide-slate-100 dark:divide-[#1e2a35]">
                 {places.filter((p) => isSafeWebUrl(p.url)).map((place) => (
                   <li key={place.url} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
                     <a

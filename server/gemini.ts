@@ -296,7 +296,8 @@ export function extractApiError(err: unknown): { status: number; message: string
   if (rawStatus === 429 || rawMessage.includes('RESOURCE_EXHAUSTED')) {
     return {
       status: 429,
-      message: 'Rate limit or quota reached. Please wait a moment and try again.',
+      message:
+        'Quota or rate limit reached for this feature right now. Live web search and Google Maps grounding have limited free-tier quota — try standard Tutor Chat with Live web search turned off.',
     };
   }
   if (rawStatus >= 400 && rawStatus < 500) {

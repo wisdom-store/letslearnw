@@ -161,7 +161,7 @@ export function ProgressView({
       </header>
 
       {/* 4-column Summary Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="anim-stagger grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Total study time', value: formatDuration(totalMinutes), sub: `${sessions.length} logged sessions` },
           { label: 'Lessons completed', value: `${completedLessons} / ${LESSONS.length}`, sub: `${Math.round((completedLessons / LESSONS.length) * 100)}% of roadmap` },
@@ -170,7 +170,7 @@ export function ProgressView({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="anim-fade-up card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-1"
+            className="card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-1"
           >
             <p className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</p>
             <p className="font-display text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
@@ -211,7 +211,7 @@ export function ProgressView({
             </div>
           </div>
 
-          <div className="h-64 w-full">
+          <div key={range} className="anim-fade-in h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dailySeries} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
@@ -270,7 +270,7 @@ export function ProgressView({
                 </div>
                 <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-[#0b1117] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-emerald-600 transition-[width] duration-300"
+                    className="progress-shine h-full rounded-full bg-emerald-600 transition-[width] duration-500 ease-out"
                     style={{ width: `${item.pct}%` }}
                   />
                 </div>
@@ -309,7 +309,7 @@ export function ProgressView({
                   <div
                     key={day.dateKey}
                     title={day.future ? day.label : `${day.label}: ${day.minutes} min studied`}
-                    className={`w-4 h-4 sm:w-5 sm:h-5 rounded-[4px] ${getCellClass(day.minutes, day.future)}`}
+                    className={`w-4 h-4 sm:w-5 sm:h-5 rounded-[4px] transition-transform duration-150 hover:scale-125 ${getCellClass(day.minutes, day.future)}`}
                   />
                 ))}
               </div>

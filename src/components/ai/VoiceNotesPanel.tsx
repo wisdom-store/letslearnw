@@ -165,17 +165,29 @@ export function VoiceNotesPanel({
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
               Record a voice note
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {recording
-                ? `Recording... ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
-                : 'Summarize what you learned in your own words.'}
+            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              {recording ? (
+                <>
+                  <span className="inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                    <span className="w-1 h-full bg-red-500 rounded-full anim-eq-bar" />
+                    <span className="w-1 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.15s' }} />
+                    <span className="w-1 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.3s' }} />
+                    <span className="w-1 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.45s' }} />
+                  </span>
+                  <span>
+                    Recording... {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
+                  </span>
+                </>
+              ) : (
+                'Summarize what you learned in your own words.'
+              )}
             </p>
           </div>
           <button
             type="button"
             disabled={transcribing}
             onClick={recording ? handleStopRecording : () => void handleStartRecording()}
-            className={`inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 ${
+            className={`btn-press inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold disabled:opacity-50 ${
               recording
                 ? 'bg-red-600 hover:bg-red-700 text-white'
                 : 'bg-emerald-600 hover:bg-emerald-700 text-white'
@@ -222,13 +234,16 @@ export function VoiceNotesPanel({
       )}
 
       {error && (
-        <div className="px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300">
+        <div
+          key={error}
+          className="anim-shake px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300"
+        >
           {error}
         </div>
       )}
 
       {transcript && (
-        <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-[#1e2a35]">
+        <div className="anim-pop-in space-y-3 pt-2 border-t border-slate-100 dark:border-[#1e2a35]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
               Transcript{sourceLabel ? ` · ${sourceLabel}` : ''}

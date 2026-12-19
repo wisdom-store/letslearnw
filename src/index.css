@@ -22,10 +22,11 @@
   }
 }
 
+/* ---- Core entrance & motion keyframes ---- */
 @keyframes ll-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 22px, 0);
   }
   to {
     opacity: 1;
@@ -45,7 +46,7 @@
 @keyframes ll-scale-in {
   from {
     opacity: 0;
-    transform: scale(0.95) translate3d(0, 8px, 0);
+    transform: scale(0.9) translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -53,49 +54,234 @@
   }
 }
 
-@keyframes ll-float-gentle {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
+@keyframes ll-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translate3d(0, 10px, 0);
   }
-  50% {
-    transform: translate3d(0, -5px, 0);
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
   }
 }
 
+@keyframes ll-slide-right {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ll-slide-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ll-float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(0, -7px, 0) rotate(-1.5deg);
+  }
+  66% {
+    transform: translate3d(0, -4px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes ll-glow-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 10px 26px -6px rgba(16, 185, 129, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0), 0 14px 32px -4px rgba(16, 185, 129, 0.45);
+  }
+}
+
+@keyframes ll-shimmer-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+@keyframes ll-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-6px, 0, 0); }
+  40% { transform: translate3d(6px, 0, 0); }
+  60% { transform: translate3d(-4px, 0, 0); }
+  80% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes ll-celebrate {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25) rotate(-8deg); }
+  55% { transform: scale(0.95) rotate(6deg); }
+  80% { transform: scale(1.08) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes ll-dot-bounce {
+  0%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translate3d(0, -5px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes ll-eq-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes ll-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Utility classes ---- */
 .anim-fade-up {
-  animation: ll-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ll-fade-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .anim-fade-in {
-  animation: ll-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ll-fade-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .anim-scale-in {
-  animation: ll-scale-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ll-scale-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pop-in {
+  animation: ll-pop-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-right {
+  animation: ll-slide-right 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-left {
+  animation: ll-slide-left 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .anim-float {
-  animation: ll-float-gentle 4.8s ease-in-out infinite;
+  animation: ll-float-gentle 4.2s ease-in-out infinite;
 }
 
-.anim-delay-1 {
-  animation-delay: 50ms;
-}
-.anim-delay-2 {
-  animation-delay: 100ms;
-}
-.anim-delay-3 {
-  animation-delay: 150ms;
-}
-.anim-delay-4 {
-  animation-delay: 200ms;
+.anim-glow-ring {
+  animation: ll-glow-ring 2.8s ease-in-out infinite;
 }
 
+.anim-shake {
+  animation: ll-shake 380ms ease-in-out both;
+}
+
+.anim-celebrate {
+  animation: ll-celebrate 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-dot {
+  animation: ll-dot-bounce 1.15s ease-in-out infinite;
+}
+
+.anim-eq-bar {
+  transform-origin: bottom;
+  animation: ll-eq-bar 0.75s ease-in-out infinite;
+}
+
+.anim-gradient-text {
+  background: linear-gradient(90deg, #10b981, #06b6d4, #22c55e, #10b981);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ll-gradient-shift 6s ease infinite;
+}
+
+.anim-delay-1 { animation-delay: 55ms; }
+.anim-delay-2 { animation-delay: 110ms; }
+.anim-delay-3 { animation-delay: 165ms; }
+.anim-delay-4 { animation-delay: 220ms; }
+.anim-delay-5 { animation-delay: 275ms; }
+.anim-delay-6 { animation-delay: 330ms; }
+.anim-delay-7 { animation-delay: 385ms; }
+.anim-delay-8 { animation-delay: 440ms; }
+
+/* Automatic staggered entrance for grids & lists */
+.anim-stagger > * {
+  animation: ll-fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-stagger > *:nth-child(1) { animation-delay: 20ms; }
+.anim-stagger > *:nth-child(2) { animation-delay: 65ms; }
+.anim-stagger > *:nth-child(3) { animation-delay: 110ms; }
+.anim-stagger > *:nth-child(4) { animation-delay: 155ms; }
+.anim-stagger > *:nth-child(5) { animation-delay: 200ms; }
+.anim-stagger > *:nth-child(6) { animation-delay: 245ms; }
+.anim-stagger > *:nth-child(7) { animation-delay: 290ms; }
+.anim-stagger > *:nth-child(8) { animation-delay: 335ms; }
+.anim-stagger > *:nth-child(9) { animation-delay: 380ms; }
+.anim-stagger > *:nth-child(n+10) { animation-delay: 420ms; }
+
+/* Tactile hover & press interactions */
 .card-lift {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .card-lift:hover {
-  transform: translate3d(0, -2px, 0);
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(16, 185, 129, 0.18);
+}
+.dark .card-lift:hover {
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(52, 211, 153, 0.24);
+}
+
+.btn-press {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.btn-press:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+}
+.btn-press:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.97);
+}
+
+/* Glowing shimmer sweep across progress bars */
+.progress-shine {
+  position: relative;
+  overflow: hidden;
+}
+.progress-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: ll-shimmer-sweep 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,5 +292,8 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .progress-shine::after {
+    display: none;
   }
 }

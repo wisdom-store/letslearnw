@@ -47,9 +47,9 @@ export function TutorHubView({ activeLessonTitle, onAppendToLessonNotes }: Tutor
               role="tab"
               aria-selected={active}
               onClick={() => setTab(id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`btn-press inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap ${
                 active
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-emerald-600 text-white shadow-sm'
                   : 'bg-white/90 dark:bg-[#131c24]/90 border border-slate-200 dark:border-[#22303c] text-slate-700 dark:text-slate-300 hover:border-emerald-600'
               }`}
             >
@@ -60,7 +60,7 @@ export function TutorHubView({ activeLessonTitle, onAppendToLessonNotes }: Tutor
         })}
       </div>
 
-      <div key={tab} className="anim-fade-in">
+      <div key={tab} className="anim-slide-right">
         {tab === 'chat' && <TutorChatPanel />}
         {tab === 'spots' && <StudySpotsPanel />}
         {tab === 'voice' && (

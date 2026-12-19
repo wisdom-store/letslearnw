@@ -48,6 +48,11 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   }
 
   if (!response.ok) {
+    if (response.status === 404) {
+      throw new Error(
+        'Tutor API route not found (404). Make sure you are using the live AI Studio app server (static hosts like Vercel do not run server.ts routes).',
+      );
+    }
     const message =
       payload && typeof payload === 'object' && 'error' in payload && typeof payload.error === 'string'
         ? payload.error

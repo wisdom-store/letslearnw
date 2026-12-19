@@ -9,6 +9,7 @@ export interface DevSculptureRig {
   dotNode: THREE.Mesh;
   outerRing: THREE.Mesh;
   innerRing: THREE.Mesh;
+  haloRing: THREE.Mesh;
   pedestalGroup: THREE.Group;
   satellitesGroup: THREE.Group;
   satellites: {
@@ -201,10 +202,11 @@ export function buildDevSculpture(
   dotNode.add(dotRing);
   coreGroup.add(dotNode);
 
-  // Outer & inner gimbal rings
+  // Outer, inner & halo gimbal rings
   const outerRingGeo = new THREE.TorusGeometry(2.15, 0.042, 18, 96);
   const innerRingGeo = new THREE.TorusGeometry(1.72, 0.026, 16, 80);
-  geometries.push(outerRingGeo, innerRingGeo);
+  const haloRingGeo = new THREE.TorusGeometry(2.68, 0.018, 14, 96);
+  geometries.push(outerRingGeo, innerRingGeo, haloRingGeo);
 
   const outerRing = new THREE.Mesh(outerRingGeo, ringMat);
   outerRing.rotation.set(0.45, 0.2, 0.18);
@@ -213,6 +215,10 @@ export function buildDevSculpture(
   const innerRing = new THREE.Mesh(innerRingGeo, emeraldMetalMat);
   innerRing.rotation.set(-0.72, 0.35, -0.2);
   coreGroup.add(innerRing);
+
+  const haloRing = new THREE.Mesh(haloRingGeo, accentMat);
+  haloRing.rotation.set(1.18, -0.4, 0.25);
+  coreGroup.add(haloRing);
 
   root.add(coreGroup);
 
@@ -334,6 +340,7 @@ export function buildDevSculpture(
     dotNode,
     outerRing,
     innerRing,
+    haloRing,
     pedestalGroup,
     satellitesGroup,
     satellites,

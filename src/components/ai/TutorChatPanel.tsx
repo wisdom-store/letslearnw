@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Globe, Loader2, Send, Trash2 } from 'lucide-react';
+import { ExternalLink, Globe, Send, Trash2 } from 'lucide-react';
 import {
   ChatMessageItem,
   ChatModelId,
@@ -31,7 +31,7 @@ const STARTER_PROMPTS = [
 export function TutorChatPanel() {
   const [model, setModel] = useState<ChatModelId>('gemini-helium');
   const [role, setRole] = useState<TutorRoleId>('mentor');
-  const [useSearch, setUseSearch] = useState(true);
+  const [useSearch, setUseSearch] = useState(false);
   const [messages, setMessages] = useState<ChatMessageItem[]>([]);
   const [draft, setDraft] = useState('');
   const [loading, setLoading] = useState(false);
@@ -182,13 +182,13 @@ export function TutorChatPanel() {
                 Get step-by-step explanations, review code snippets, practice interviews, or search live web docs.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
+            <div className="anim-stagger grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
               {STARTER_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => void submitMessage(prompt)}
-                  className="text-left p-3.5 rounded-xl border border-slate-200 dark:border-[#22303c] bg-slate-50/70 dark:bg-[#0b1117]/70 hover:border-emerald-600 dark:hover:border-emerald-500 text-xs text-slate-700 dark:text-slate-200 leading-relaxed transition-colors"
+                  className="btn-press text-left p-3.5 rounded-xl border border-slate-200 dark:border-[#22303c] bg-slate-50/70 dark:bg-[#0b1117]/70 hover:border-emerald-600 dark:hover:border-emerald-500 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
                 >
                   {prompt}
                 </button>
@@ -199,7 +199,7 @@ export function TutorChatPanel() {
           messages.map((msg) => (
             <div
               key={msg.id}
-              className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              className={`anim-pop-in flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
                 className={`max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-3 ${
@@ -249,9 +249,13 @@ export function TutorChatPanel() {
         )}
 
         {loading && (
-          <div className="flex justify-start">
-            <div className="inline-flex items-center gap-2 rounded-2xl px-4 py-3 bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#22303c] text-xs text-slate-600 dark:text-slate-300">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
+          <div className="anim-pop-in flex justify-start">
+            <div className="inline-flex items-center gap-2.5 rounded-2xl px-4 py-3 bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#22303c] text-xs text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1" aria-hidden="true">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 anim-dot" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 anim-dot" style={{ animationDelay: '0.16s' }} />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 anim-dot" style={{ animationDelay: '0.32s' }} />
+              </span>
               <span>Thinking{searchEnabled ? ' and checking web sources' : ''}...</span>
             </div>
           </div>
@@ -261,7 +265,10 @@ export function TutorChatPanel() {
       </div>
 
       {error && (
-        <div className="mx-5 mb-3 px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300">
+        <div
+          key={error}
+          className="anim-shake mx-5 mb-3 px-3.5 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-xs text-red-700 dark:text-red-300"
+        >
           {error}
         </div>
       )}
@@ -288,7 +295,7 @@ export function TutorChatPanel() {
         <button
           type="submit"
           disabled={loading || !draft.trim()}
-          className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors disabled:opacity-50 shrink-0"
+          className="btn-press inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold disabled:opacity-50 shrink-0 shadow-sm hover:shadow-md"
         >
           <Send className="w-4 h-4" />
           <span className="hidden sm:inline">Send</span>
