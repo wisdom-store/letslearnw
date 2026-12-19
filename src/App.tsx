@@ -36,6 +36,7 @@ import { ProjectsView } from './components/ProjectsView';
 import { RoadmapView } from './components/RoadmapView';
 import { SceneControlDock } from './components/SceneControlDock';
 import { StudyDeskView } from './components/StudyDeskView';
+import { TutorHubView } from './components/ai/TutorHubView';
 import { WhatsAppChannelButton } from './components/WhatsAppChannelButton';
 
 function getInitialTheme(): ThemeMode {
@@ -324,7 +325,7 @@ function LetsLearnApp() {
             Let&apos;s Learn
           </button>
 
-          {/* Zone 2: 4 concise single-line nav links */}
+          {/* Zone 2: 5 concise single-line nav links */}
           <nav className="flex items-center gap-5 sm:gap-7 overflow-x-auto" aria-label="Primary navigation">
             {(
               [
@@ -332,6 +333,7 @@ function LetsLearnApp() {
                 { id: 'study', label: 'Study Desk' },
                 { id: 'progress', label: 'Progress' },
                 { id: 'projects', label: 'Projects' },
+                { id: 'tutor', label: 'Tutor' },
               ] as const
             ).map((item) => (
               <button
@@ -431,6 +433,25 @@ function LetsLearnApp() {
               <ProjectsView
                 projectProgress={projectProgress}
                 onSaveProject={handleSaveProject}
+              />
+            )}
+
+            {view === 'tutor' && (
+              <TutorHubView
+                activeLessonTitle={activeLesson.title}
+                onAppendToLessonNotes={async (transcript) => {
+                  const existingNotes = lessonProgress[activeLesson.id]?.notes ?? '';
+                  const combined = existingNotes
+                    ? `${existingNotes}\n\n${transcript}`
+                    : transcript;
+                  await handleSaveLessonProgress(activeLesson, {
+                    notes: combined.slice(0, 5000),
+                    status:
+                      (lessonProgress[activeLesson.id]?.status ?? 'not_started') === 'not_started'
+                        ? 'in_progress'
+                        : lessonProgress[activeLesson.id]?.status,
+                  });
+                }}
               />
             )}
           </div>
