@@ -11,7 +11,7 @@ export function WhatsAppChannelButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Join the Web Development Road WhatsApp channel"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-semibold text-sm px-4 py-3 shadow-lg transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0b1117] whitespace-nowrap"
+      className="anim-float fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-slate-950 font-semibold text-sm px-4 py-3 shadow-lg transition-transform duration-150 hover:scale-[1.05] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0b1117] whitespace-nowrap"
     >
       <svg
         className="w-5 h-5 shrink-0"

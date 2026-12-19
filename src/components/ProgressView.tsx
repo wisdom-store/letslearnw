@@ -170,7 +170,7 @@ export function ProgressView({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-1"
+            className="anim-fade-up card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-1"
           >
             <p className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</p>
             <p className="font-display text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
@@ -183,7 +183,7 @@ export function ProgressView({
 
       {/* Study Time Chart + Track Mastery */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-7 bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 flex flex-col gap-5">
+        <div className="anim-fade-up anim-delay-1 lg:col-span-7 bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -247,7 +247,7 @@ export function ProgressView({
         </div>
 
         {/* Track Mastery */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 space-y-5">
+        <div className="anim-fade-up anim-delay-2 lg:col-span-5 bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 space-y-5">
           <div>
             <h2 className="text-base font-semibold text-slate-900 dark:text-white">
               Track mastery

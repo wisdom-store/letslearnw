@@ -22,6 +22,82 @@
   }
 }
 
+@keyframes ll-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ll-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ll-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ll-float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.anim-fade-up {
+  animation: ll-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-fade-in {
+  animation: ll-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-scale-in {
+  animation: ll-scale-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-float {
+  animation: ll-float-gentle 4.8s ease-in-out infinite;
+}
+
+.anim-delay-1 {
+  animation-delay: 50ms;
+}
+.anim-delay-2 {
+  animation-delay: 100ms;
+}
+.anim-delay-3 {
+  animation-delay: 150ms;
+}
+.anim-delay-4 {
+  animation-delay: 200ms;
+}
+
+.card-lift {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+.card-lift:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

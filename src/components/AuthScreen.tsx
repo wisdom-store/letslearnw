@@ -137,19 +137,21 @@ export function AuthScreen({ theme, onToggleTheme, onAuthDisplayName }: AuthScre
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b1117] text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center px-6 py-10 relative">
+    <div className="min-h-screen text-slate-900 dark:text-slate-100 flex flex-col items-center justify-center px-6 py-10 relative z-10">
       <button
         type="button"
         onClick={onToggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-        className="absolute top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-[#22303c] bg-white dark:bg-[#131c24] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+        className="absolute top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-[#22303c] bg-white/95 dark:bg-[#131c24]/95 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all duration-150 active:scale-95"
       >
         {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
       </button>
 
-      <main className="w-full max-w-md bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <main className="anim-scale-in w-full max-w-md bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 shadow-lg">
         <div className="flex flex-col items-center text-center gap-3 mb-6">
-          <DevEmblem size="lg" />
+          <div className="anim-float">
+            <DevEmblem size="lg" />
+          </div>
           <div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Let&apos;s Learn

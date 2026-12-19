@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
+import { Box } from 'lucide-react';
 import { LESSONS } from './data/curriculum';
 import { auth } from './lib/firebase';
 import {
@@ -28,10 +29,12 @@ import {
 } from './types';
 import { AccountModal } from './components/AccountModal';
 import { AuthScreen } from './components/AuthScreen';
+import { CameraPreset, DevSceneCanvas } from './components/DevSceneCanvas';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ProgressView } from './components/ProgressView';
 import { ProjectsView } from './components/ProjectsView';
 import { RoadmapView } from './components/RoadmapView';
+import { SceneControlDock } from './components/SceneControlDock';
 import { StudyDeskView } from './components/StudyDeskView';
 import { WhatsAppChannelButton } from './components/WhatsAppChannelButton';
 
@@ -62,6 +65,13 @@ function LetsLearnApp() {
   const [dataError, setDataError] = useState<string | null>(null);
   const [showAccount, setShowAccount] = useState(false);
 
+  // Interactive Three.js 3D showcase mode (signed-in only)
+  const [sceneMode, setSceneMode] = useState(false);
+  const [explode, setExplode] = useState(0);
+  const [spinSpeed, setSpinSpeed] = useState(1);
+  const [cameraPreset, setCameraPreset] = useState<CameraPreset>('hero');
+  const [presetVersion, setPresetVersion] = useState(0);
+
   const pendingDisplayNameRef = useRef<string | undefined>(undefined);
 
   // Sync Tailwind v4 .dark class on <html>
@@ -91,6 +101,7 @@ function LetsLearnApp() {
         setSessions([]);
         setView('roadmap');
         setShowAccount(false);
+        setSceneMode(false);
       }
     });
     return unsubscribe;
@@ -246,10 +257,18 @@ function LetsLearnApp() {
     );
   }
 
-  // Index route is always Log In & Create Account when signed out
+  // Index route is always Log In & Create Account when signed out (no extra UI over the animated 3D backdrop)
   if (!user) {
     return (
-      <>
+      <div className="relative min-h-screen bg-slate-100 dark:bg-[#0b1117]">
+        <DevSceneCanvas
+          theme={theme}
+          interactive={false}
+          explode={0}
+          spinSpeed={0.9}
+          cameraPreset="hero"
+          presetVersion={0}
+        />
         <AuthScreen
           theme={theme}
           onToggleTheme={handleToggleTheme}
@@ -258,7 +277,7 @@ function LetsLearnApp() {
           }}
         />
         <WhatsAppChannelButton />
-      </>
+      </div>
     );
   }
 
@@ -267,9 +286,34 @@ function LetsLearnApp() {
   const dailyGoalMinutes = profile?.dailyGoalMinutes ?? 30;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b1117] text-slate-900 dark:text-slate-100 flex flex-col">
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0b1117]/95 backdrop-blur border-b border-slate-200 dark:border-[#22303c]">
+    <div className="relative min-h-screen bg-slate-100 dark:bg-[#0b1117] text-slate-900 dark:text-slate-100 flex flex-col">
+      {/* Persistent Three.js WebGL canvas behind the workspace and interactive in 3D view */}
+      <DevSceneCanvas
+        theme={theme}
+        interactive={sceneMode}
+        explode={explode}
+        spinSpeed={spinSpeed}
+        cameraPreset={cameraPreset}
+        presetVersion={presetVersion}
+      />
+
+      {sceneMode ? (
+        <SceneControlDock
+          explode={explode}
+          spinSpeed={spinSpeed}
+          cameraPreset={cameraPreset}
+          onChangeExplode={setExplode}
+          onChangeSpinSpeed={setSpinSpeed}
+          onSelectPreset={(preset) => {
+            setCameraPreset(preset);
+            setPresetVersion((v) => v + 1);
+          }}
+          onExit={() => setSceneMode(false)}
+        />
+      ) : (
+        <div className="relative z-10 flex flex-col min-h-screen">
+      {/* Strict 3-Zone Top Bar Contract (solid rgba surface, no backdrop-filter over WebGL) */}
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0b1117]/95 border-b border-slate-200 dark:border-[#22303c]">
         <div className="w-full max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand wordmark (single text element) */}
           <button
@@ -346,7 +390,7 @@ function LetsLearnApp() {
             </button>
           </div>
         ) : (
-          <>
+          <div key={view} className="anim-fade-in">
             {view === 'roadmap' && (
               <RoadmapView
                 displayName={displayName}
@@ -389,12 +433,22 @@ function LetsLearnApp() {
                 onSaveProject={handleSaveProject}
               />
             )}
-          </>
+          </div>
         )}
       </main>
 
-      <footer className="w-full max-w-6xl mx-auto px-6 pt-6 pb-20 sm:pb-6 sm:pr-44 border-t border-slate-200 dark:border-[#22303c] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-        <span>Let&apos;s Learn · Web Development Road</span>
+      <footer className="w-full max-w-6xl mx-auto px-6 pt-6 pb-20 sm:pb-6 sm:pr-44 border-t border-slate-200 dark:border-[#22303c] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-4">
+          <span>Let&apos;s Learn · Web Development Road</span>
+          <button
+            type="button"
+            onClick={() => setSceneMode(true)}
+            className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:underline transition-colors"
+          >
+            <Box className="w-3.5 h-3.5" />
+            <span>Explore 3D View</span>
+          </button>
+        </div>
         <button
           type="button"
           onClick={handleSignOut}
@@ -403,6 +457,8 @@ function LetsLearnApp() {
           Sign out
         </button>
       </footer>
+        </div>
+      )}
 
       {showAccount && profile && (
         <AccountModal
@@ -414,7 +470,7 @@ function LetsLearnApp() {
         />
       )}
 
-      <WhatsAppChannelButton />
+      {!sceneMode && <WhatsAppChannelButton />}
     </div>
   );
 }

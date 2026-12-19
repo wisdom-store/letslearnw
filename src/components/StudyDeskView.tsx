@@ -197,8 +197,8 @@ export function StudyDeskView({
       {/* 2-Zone Sandbox Layout (65% Lesson Stage / 35% Timer & Notes Deck) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Zone: Lesson Reader & Quiz */}
-        <article className="lg:col-span-8 space-y-6">
-          <div className="bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 space-y-6">
+        <article className="anim-fade-up lg:col-span-8 space-y-6">
+          <div className="bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 space-y-6">
             <header className="space-y-3 border-b border-slate-100 dark:border-[#1e2a35] pb-5">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 <span className="font-medium text-emerald-700 dark:text-emerald-400">
@@ -391,9 +391,9 @@ export function StudyDeskView({
         </article>
 
         {/* Right Zone: Status, Focus Timer & Personal Notes */}
-        <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+        <aside className="anim-fade-up anim-delay-1 lg:col-span-4 space-y-5 lg:sticky lg:top-20">
           {/* Status Control */}
-          <div className="bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-3">
+          <div className="card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-3">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Lesson status</h2>
             <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0b1117]">
               {(

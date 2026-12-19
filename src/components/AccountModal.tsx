@@ -41,12 +41,12 @@ export function AccountModal({ profile, theme, onClose, onSave, onSignOut }: Acc
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+      className="anim-fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="account-modal-title"
     >
-      <div className="w-full max-w-md bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 shadow-xl space-y-5">
+      <div className="anim-scale-in w-full max-w-md bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 shadow-xl space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="account-modal-title" className="font-display text-lg font-bold text-slate-900 dark:text-white">

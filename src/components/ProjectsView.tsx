@@ -91,7 +91,7 @@ export function ProjectsView({ projectProgress, onSaveProject }: ProjectsViewPro
           return (
             <article
               key={project.id}
-              className="bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 flex flex-col justify-between gap-5"
+              className="anim-fade-up card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-4">

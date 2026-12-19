@@ -73,7 +73,7 @@ export function RoadmapView({
     <div className="space-y-8">
       {/* Top welcome + next lesson hero band */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-8 bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div className="anim-fade-up card-lift lg:col-span-8 bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="space-y-2">
             <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
               {completedCount === 0
@@ -115,7 +115,7 @@ export function RoadmapView({
 
         {/* Right summary: Daily goal + daily tip */}
         <div className="lg:col-span-4 flex flex-col gap-4">
-          <div className="bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-3">
+          <div className="anim-fade-up anim-delay-1 card-lift bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Today&apos;s goal</h2>
               <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
@@ -142,7 +142,7 @@ export function RoadmapView({
             </p>
           </div>
 
-          <div className="flex-1 bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-2">
+          <div className="anim-fade-up anim-delay-2 card-lift flex-1 bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span className="font-medium text-emerald-700 dark:text-emerald-400">Daily tip</span>
               <span aria-hidden="true">·</span>
@@ -175,10 +175,10 @@ export function RoadmapView({
                   key={track.id}
                   type="button"
                   onClick={() => onSelectTrack(track.id)}
-                  className={`w-full text-left rounded-xl p-4 border transition-colors ${
+                  className={`card-lift w-full text-left rounded-xl p-4 border transition-colors ${
                     isSelected
-                      ? 'bg-white dark:bg-[#131c24] border-emerald-600 dark:border-emerald-500 shadow-sm'
-                      : 'bg-white/70 dark:bg-[#101820] border-slate-200 dark:border-[#22303c] hover:border-slate-300 dark:hover:border-[#324656]'
+                      ? 'bg-white/95 dark:bg-[#131c24]/95 border-emerald-600 dark:border-emerald-500 shadow-sm'
+                      : 'bg-white/85 dark:bg-[#101820]/90 border-slate-200 dark:border-[#22303c] hover:border-slate-300 dark:hover:border-[#324656]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -268,7 +268,7 @@ export function RoadmapView({
               </button>
             </div>
           ) : (
-            <ol className="divide-y divide-slate-200 dark:divide-[#22303c] bg-white dark:bg-[#131c24] border border-slate-200 dark:border-[#22303c] rounded-2xl overflow-hidden">
+            <ol className="anim-fade-up anim-delay-2 divide-y divide-slate-200 dark:divide-[#22303c] bg-white/95 dark:bg-[#131c24]/95 border border-slate-200 dark:border-[#22303c] rounded-2xl overflow-hidden">
               {visibleLessons.map((lesson) => {
                 const record = lessonProgress[lesson.id];
                 const status: LessonStatus = record?.status ?? 'not_started';
