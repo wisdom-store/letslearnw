@@ -33,6 +33,7 @@ import { ProgressView } from './components/ProgressView';
 import { ProjectsView } from './components/ProjectsView';
 import { RoadmapView } from './components/RoadmapView';
 import { StudyDeskView } from './components/StudyDeskView';
+import { WhatsAppChannelButton } from './components/WhatsAppChannelButton';
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -248,13 +249,16 @@ function LetsLearnApp() {
   // Index route is always Log In & Create Account when signed out
   if (!user) {
     return (
-      <AuthScreen
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        onAuthDisplayName={(name) => {
-          pendingDisplayNameRef.current = name;
-        }}
-      />
+      <>
+        <AuthScreen
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          onAuthDisplayName={(name) => {
+            pendingDisplayNameRef.current = name;
+          }}
+        />
+        <WhatsAppChannelButton />
+      </>
     );
   }
 
@@ -389,7 +393,7 @@ function LetsLearnApp() {
         )}
       </main>
 
-      <footer className="w-full max-w-6xl mx-auto px-6 py-6 border-t border-slate-200 dark:border-[#22303c] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="w-full max-w-6xl mx-auto px-6 pt-6 pb-20 sm:pb-6 sm:pr-44 border-t border-slate-200 dark:border-[#22303c] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
         <span>Let&apos;s Learn · Web Development Road</span>
         <button
           type="button"
@@ -409,6 +413,8 @@ function LetsLearnApp() {
           onSignOut={handleSignOut}
         />
       )}
+
+      <WhatsAppChannelButton />
     </div>
   );
 }

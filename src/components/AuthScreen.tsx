@@ -36,7 +36,7 @@ function formatAuthError(error: unknown): string {
     case 'auth/operation-not-allowed':
       return 'Email/Password sign-in is not enabled yet in Firebase Console. Use Continue with Google below, or enable Email/Password under Authentication → Sign-in method.';
     case 'auth/unauthorized-domain':
-      return 'This domain is not authorized yet in Firebase Auth. Add letslearnw.vercel.app under Authentication → Settings → Authorized domains.';
+      return 'This domain is not authorized yet in Firebase Auth. Add letslearnweb.vercel.app under Authentication → Settings → Authorized domains.';
     case 'auth/popup-closed-by-user':
       return 'Sign-in window was closed before finishing.';
     case 'auth/popup-blocked':
