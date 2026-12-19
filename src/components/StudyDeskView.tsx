@@ -1,20 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   Check,
   CheckCircle2,
   Copy,
   ExternalLink,
-  Loader2,
-  Mic,
   Pause,
   Play,
   RotateCcw,
   Save,
-  Square,
 } from 'lucide-react';
 import { getLessonsForTrack, getTrackById, LESSONS } from '../data/curriculum';
-import { fileToBase64, transcribeAudio } from '../lib/aiApi';
 import { toLocalDateKey } from '../lib/dates';
 import { LessonDefinition, LessonProgressRecord, LessonStatus, SCHEMA_LIMITS } from '../types';
 
@@ -70,11 +66,6 @@ export function StudyDeskView({
   const [notesDraft, setNotesDraft] = useState(record?.notes ?? '');
   const [savingNotes, setSavingNotes] = useState(false);
   const [notesFeedback, setNotesFeedback] = useState<string | null>(null);
-  const [dictating, setDictating] = useState(false);
-  const [transcribingNote, setTranscribingNote] = useState(false);
-  const noteRecorderRef = useRef<MediaRecorder | null>(null);
-  const noteStreamRef = useRef<MediaStream | null>(null);
-  const noteChunksRef = useRef<BlobPart[]>([]);
 
   // Quiz state
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -125,66 +116,6 @@ export function StudyDeskView({
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      noteRecorderRef.current?.stop();
-      noteStreamRef.current?.getTracks().forEach((t) => t.stop());
-    };
-  }, []);
-
-  const handleToggleDictation = async () => {
-    if (dictating) {
-      if (noteRecorderRef.current && noteRecorderRef.current.state !== 'inactive') {
-        noteRecorderRef.current.stop();
-      }
-      return;
-    }
-    setNotesFeedback(null);
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setNotesFeedback('Microphone recording is not supported in this browser.');
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      noteStreamRef.current = stream;
-      noteChunksRef.current = [];
-      const recorder = new MediaRecorder(stream);
-      noteRecorderRef.current = recorder;
-
-      recorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) noteChunksRef.current.push(ev.data);
-      };
-      recorder.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const mime = (recorder.mimeType || 'audio/webm').split(';')[0];
-        const blob = new Blob(noteChunksRef.current, { type: mime });
-        setDictating(false);
-        if (blob.size === 0) return;
-        setTranscribingNote(true);
-        void fileToBase64(blob)
-          .then((audioBase64) => transcribeAudio({ audioBase64, mimeType: mime }))
-          .then(({ transcript }) => {
-            if (!transcript) {
-              setNotesFeedback('No speech detected in that recording.');
-              return;
-            }
-            setNotesDraft((prev) =>
-              (prev ? `${prev}\n\n${transcript}` : transcript).slice(0, SCHEMA_LIMITS.NOTES_MAX),
-            );
-            setNotesFeedback('Voice note added. Click Save notes to store it.');
-          })
-          .catch((err) => {
-            setNotesFeedback(err instanceof Error ? err.message : 'Transcription failed.');
-          })
-          .finally(() => setTranscribingNote(false));
-      };
-      setDictating(true);
-      recorder.start();
-    } catch {
-      setNotesFeedback('Microphone permission denied.');
     }
   };
 
@@ -632,48 +563,20 @@ export function StudyDeskView({
               placeholder="Jot down concepts in your own words, tricky edge cases, or ideas to practice..."
               className="w-full rounded-xl border border-slate-300 dark:border-[#2a3b4a] bg-slate-50 dark:bg-[#0b1117] px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 resize-y"
             />
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <button
-                type="button"
-                disabled={transcribingNote}
-                onClick={() => void handleToggleDictation()}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap disabled:opacity-60 ${
-                  dictating
-                    ? 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300'
-                    : 'border-slate-300 dark:border-[#2a3b4a] text-slate-700 dark:text-slate-200 hover:border-emerald-600'
-                }`}
-              >
-                {transcribingNote ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-600" />
-                ) : dictating ? (
-                  <Square className="w-3.5 h-3.5" />
-                ) : (
-                  <Mic className="w-3.5 h-3.5 text-emerald-600" />
-                )}
-                <span>
-                  {transcribingNote ? 'Transcribing...' : dictating ? 'Stop' : 'Dictate'}
-                </span>
-                {dictating && (
-                  <span className="inline-flex items-end gap-0.5 h-3 ml-0.5" aria-hidden="true">
-                    <span className="w-0.5 h-full bg-red-500 rounded-full anim-eq-bar" />
-                    <span className="w-0.5 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.15s' }} />
-                    <span className="w-0.5 h-full bg-red-500 rounded-full anim-eq-bar" style={{ animationDelay: '0.3s' }} />
-                  </span>
-                )}
-              </button>
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs text-emerald-700 dark:text-emerald-400">
+                {notesFeedback ?? ''}
+              </span>
               <button
                 type="button"
                 disabled={savingNotes}
                 onClick={handleSaveNotes}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 whitespace-nowrap"
+                className="btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 disabled:opacity-60 whitespace-nowrap"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{savingNotes ? 'Saving...' : 'Save notes'}</span>
               </button>
             </div>
-            {notesFeedback && (
-              <p className="text-xs text-emerald-700 dark:text-emerald-400">{notesFeedback}</p>
-            )}
           </div>
         </aside>
       </div>

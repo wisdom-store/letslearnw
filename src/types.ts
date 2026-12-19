@@ -11,7 +11,7 @@ export type TrackId =
 export type LessonStatus = 'not_started' | 'in_progress' | 'completed';
 export type ProjectStatus = 'planned' | 'building' | 'shipped';
 export type ThemeMode = 'light' | 'dark';
-export type AppView = 'roadmap' | 'study' | 'progress' | 'projects' | 'tutor';
+export type AppView = 'roadmap' | 'study' | 'progress' | 'projects';
 
 export enum OperationType {
   CREATE = 'create',
