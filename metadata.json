@@ -1,0 +1,6 @@
+{
+  "name": "Let's Learn",
+  "description": "A web development roadmap and study progress tracker inspired by Web Development Road — sign in to follow paths from HTML to full-stack and track your study time over time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

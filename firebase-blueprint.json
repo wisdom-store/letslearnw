@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile and preferences for Let's Learn.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Learner email address (private to owner).",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional avatar URL.",
+          "maxLength": 500
+        },
+        "dailyGoalMinutes": {
+          "type": "number",
+          "description": "Daily study goal in minutes (5 to 480)."
+        },
+        "targetFocus": {
+          "type": "string",
+          "description": "Selected learning goal track.",
+          "enum": ["html-foundations", "css-layout", "javascript", "react-ts", "backend-apis", "fullstack-deploy"]
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred UI theme.",
+          "enum": ["light", "dark"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "dailyGoalMinutes", "targetFocus", "theme", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Tracks a learner's status, quiz completion, and notes for a single curriculum lesson.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Curriculum lesson identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Parent roadmap track identifier.",
+          "enum": ["html-foundations", "css-layout", "javascript", "react-ts", "backend-apis", "fullstack-deploy"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Current progress state of the lesson.",
+          "enum": ["not_started", "in_progress", "completed"]
+        },
+        "quizPassed": {
+          "type": "boolean",
+          "description": "Whether the learner answered the lesson knowledge check correctly."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal study notes for the lesson.",
+          "maxLength": 5000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["userId", "lessonId", "trackId", "status", "quizPassed", "notes", "updatedAt"]
+    },
+    "ProjectProgress": {
+      "title": "ProjectProgress",
+      "description": "Tracks a learner's milestone checklist and repo link for a hands-on project.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Curriculum project identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current build status of the project.",
+          "enum": ["planned", "building", "shipped"]
+        },
+        "completedSteps": {
+          "type": "array",
+          "description": "Bounded list of completed project requirement step IDs (max 15)."
+        },
+        "repoUrl": {
+          "type": "string",
+          "description": "Optional repository or deployed link.",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["userId", "projectId", "status", "completedSteps", "repoUrl", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A recorded study session logged via the focus timer or manual entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "description": "Optional linked lesson ID or empty string.",
+          "maxLength": 64
+        },
+        "trackId": {
+          "type": "string",
+          "description": "Track studied during this session.",
+          "enum": ["html-foundations", "css-layout", "javascript", "react-ts", "backend-apis", "fullstack-deploy"]
+        },
+        "topicTitle": {
+          "type": "string",
+          "description": "Short description of what was studied.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Study session duration in minutes (1 to 720)."
+        },
+        "sessionDate": {
+          "type": "string",
+          "description": "Local calendar date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional short reflection on the study session.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was recorded."
+        }
+      },
+      "required": ["userId", "lessonId", "trackId", "topicTitle", "durationMinutes", "sessionDate", "note", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private learner profile document owned strictly by the matching Firebase Auth UID."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "LessonProgress" },
+      "description": "Per-lesson status, quiz result, and study notes scoped under the owner user."
+    },
+    "/users/{userId}/projectProgress/{projectId}": {
+      "schema": { "$ref": "ProjectProgress" },
+      "description": "Per-project checklist progress and repository URL scoped under the owner user."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "StudySession" },
+      "description": "Chronological study session records scoped under the owner user."
+    }
+  }
+}
